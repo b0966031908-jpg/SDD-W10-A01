@@ -24,6 +24,7 @@ def report_found(db_path, category, location, description=""):
     if len(description) > 50: 
         return _result(False, "描述太⻑了，請在 50 字以內。") 
     new_id = repo.add_item(db_path, category, location, description)
+    return _result(True, f"已登記編號 {new_id} 的{category}（{location}）。", {"id": new_id})
 
 
 def search(db_path, category=None, location=None):
