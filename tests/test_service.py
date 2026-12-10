@@ -35,3 +35,7 @@ def test_report_found_description_exactly_50_chars(db):
 
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+
+# ---------------- W12 第⼀輪 ---------------- 
+def test_w12_count_waiting(sample_db): 
+    assert service.count_waiting(sample_db) == 3
