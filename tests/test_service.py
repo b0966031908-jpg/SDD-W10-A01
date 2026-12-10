@@ -4,7 +4,7 @@
 提示：service 的每個函式都回傳 {"ok": ..., "message": ..., "data": ...}，大多只要檢查 ["ok"]。
 """
 import pytest
-
+import repository
 import service
 
 
@@ -22,6 +22,16 @@ def test_claim(sample_db, item_id, claimer, expected_ok):
 
 
 # ---------------- 第一輪：請從這裡開始加 ----------------
+def test_report_found_description_exactly_50_chars(db):
+    """案例 1：描述剛好 50 字，應該成功（上限包含 50）。"""
+    description = "字" * 50
+    result = service.report_found(db, "雨傘", "圖書館", description)
+
+    assert result["ok"] is True
+    # 確認真的寫進資料庫，而且描述沒被截斷
+    item = repository.get_item(db, result["data"]["id"])
+    assert item is not None
+    assert item["description"] == description
 
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
