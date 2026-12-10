@@ -18,6 +18,22 @@ def test_get_item_not_found_returns_none(db):
 
 
 # ---------------- 第一輪：請從這裡開始加 ----------------
+def test_add_item_with_empty_description(db):
+    """案例 1：description 可以是 None，預設狀態與認領人要正確。"""
+    new_id = repository.add_item(db, "手機", "體育館", None)
+    assert new_id == 1
 
+    item = repository.get_item(db, new_id)
+    assert item["description"] is None
+    assert item["status"] == "待認領"
+    assert item["claimer"] is None
+
+def test_find_items_by_category(sample_db):
+    """案例 2：只依類別篩選，依編號排序，且只回傳三個欄位。"""
+    result = repository.find_items(sample_db, category="雨傘")
+    assert result == [
+        {"id": 1, "category": "雨傘", "location": "圖書館"},
+        {"id": 3, "category": "雨傘", "location": "教室"},
+    ]
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
